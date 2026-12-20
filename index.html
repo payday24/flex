@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PAYDAY24</title>
-  <script src="https://line-scdn.net"></script>
+  <script src="https://static.line-scdn.net/liff/edge/versions/2.31.1/sdk.js"></script>
 </head>
 <body>
   <p style="text-align: center; margin-top: 50px; font-family: sans-serif;">
@@ -13,7 +13,7 @@
 
   <script>
     async function main() {
-      await liff.init({ liffId: "2013292945-u3uzsl21" });
+      await liff.init({ liffId: 2013292945-u3uzsl21 });
 
       if (!liff.isLoggedIn()) {
         liff.login();

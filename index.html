@@ -12,20 +12,8 @@
   </style>
 </head>
 <body>
-
-  <h3 id="status">1. หน้าเว็บโหลดสำเร็จ</h3>
-  <button id="btn-share" onclick="sendShare()" style="display:none;">กดเพื่อแชร์</button>
-  <div id="log">สถานะการทำงาน:<br></div>
-
   <script>
     const MY_LIFF_ID = "2013292945-u3uzsl21"; 
-    const logBox = document.getElementById('log');
-    const statusText = document.getElementById('status');
-
-    function addLog(msg) {
-      logBox.innerHTML += "- " + msg + "<br>";
-    }
-
     async function main() {
         await liff.init({ liffId: MY_LIFF_ID });
 

@@ -3,56 +3,74 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PAYDAY24</title>
+  <title>แชร์ Flex Message</title>
   <script charset="utf-8" src="https://line-scdn.net"></script>
+  <style>
+    body { font-family: sans-serif; padding: 20px; text-align: center; }
+    #log { margin-top: 20px; padding: 15px; background: #f0f0f0; border-radius: 8px; font-size: 14px; text-align: left; }
+    button { background: #06C755; color: #fff; border: none; padding: 12px 24px; font-size: 16px; border-radius: 8px; margin-top: 15px; cursor: pointer; }
+  </style>
 </head>
 <body>
+
+  <h3 id="status">1. หน้าเว็บโหลดสำเร็จ</h3>
+  <button id="btn-share" onclick="sendShare()" style="display:none;">กดเพื่อแชร์</button>
+  <div id="log">สถานะการทำงาน:<br></div>
+
   <script>
-    const MY_LIFF_ID = "2013292945-u3uzsl21"; 
+    const MY_LIFF_ID = "ใส่_LIFF_ID_ของคุณที่นี่"; 
+    const logBox = document.getElementById('log');
+    const statusText = document.getElementById('status');
+
+    function addLog(msg) {
+      logBox.innerHTML += "- " + msg + "<br>";
+    }
+
     async function main() {
+      if (typeof liff === 'undefined') {
+        statusText.innerText = "Error: โหลด LIFF SDK ไม่สำเร็จ";
+        return;
+      }
+      addLog("2. โหลด LIFF SDK สำเร็จ");
+
       try {
         await liff.init({ liffId: MY_LIFF_ID });
-        // ตรวจสอบว่าเปิดผ่านแอป LINE หรือไม่ (แชร์ผ่านเบราว์เซอร์นอกไม่ได้ในบางกรณี)
+        addLog("3. เชื่อมต่อ LIFF ID สำเร็จ");
+
         if (!liff.isLoggedIn()) {
+          addLog("กำลังเข้าสู่ระบบ LINE...");
           liff.login();
           return;
         }
-        // ตรวจสอบว่าเปิดสิทธิ์ Share Target Picker หรือยัง
+
         if (!liff.isApiAvailable('shareTargetPicker')) {
-          document.getElementById('status').innerText = "ไม่รองรับการแชร์";
-          document.getElementById('error-log').innerText = "กรุณาเปิดใช้งาน Share Target Picker ใน LINE Developers Console หรืออัปเดตแอป LINE";
+          statusText.innerText = "Error: ไม่สามารถแชร์ได้";
+          addLog("กรุณาเปิด Share Target Picker ใน LINE Developers หรือเปิดลิงก์นี้ผ่านแอป LINE");
           return;
         }
-        // ถ้าทุกอย่างพร้อม ให้แสดงปุ่มกดแชร์ (หรือสั่งให้แชร์อัตโนมัติก็ได้)
-        document.getElementById('status').innerText = "พร้อมแชร์แล้ว!";
-        document.getElementById('btn-share').style.display = "block";
-        // หากต้องการให้เด้งหน้าแชร์ทันทีที่เปิดหน้าเว็บ ให้เอาคอมเมนต์บรรทัดล่างนี้ออก
-        // sendShare(); 
+
+        statusText.innerText = "พร้อมใช้งาน!";
+        addLog("4. ระบบพร้อมแชร์แล้ว");
+        document.getElementById('btn-share').style.display = "inline-block";
 
       } catch (err) {
-        document.getElementById('status').innerText = "เกิดข้อผิดพลาดในการเริ่มต้น LIFF";
-        document.getElementById('error-log').innerText = err.message;
+        statusText.innerText = "เกิดข้อผิดพลาด!";
+        addLog("Error: " + err.message);
       }
     }
 
     async function sendShare() {
-      // 3. โครงสร้าง Flex Message (ต้องมี type, altText, และ contents)
       const flexMessage = [
         {
           "type": "flex",
-          "altText": "คุณได้รับข้อความใหม่", // ข้อความที่แสดงในหน้าแจ้งเตือน (ห้ามว่าง)
+          "altText": "ข้อความแจ้งเตือน",
           "contents": {
             "type": "bubble",
             "body": {
               "type": "box",
               "layout": "vertical",
               "contents": [
-                {
-                  "type": "text",
-                  "text": "สวัสดี! นี่คือ Flex Message",
-                  "weight": "bold",
-                  "size": "lg"
-                }
+                { "type": "text", "text": "ทดสอบส่ง Flex Message" }
               ]
             }
           }
@@ -60,18 +78,12 @@
       ];
 
       try {
-        const result = await liff.shareTargetPicker(flexMessage);
-        if (result) {
-          // แชร์สำเร็จ -> ปิดหน้าต่าง LIFF
+        const res = await liff.shareTargetPicker(flexMessage);
+        if (res) {
           liff.closeWindow();
-        } else {
-          // ผู้ใช้กดยกเลิกการแชร์
-          document.getElementById('status').innerText = "ยกเลิกการแชร์";
         }
       } catch (err) {
-        // แจ้งเตือนหาก JSON ของ Flex Message ผิดพลาด
-        document.getElementById('status').innerText = "ส่งข้อความไม่สำเร็จ";
-        document.getElementById('error-log').innerText = "สาเหตุ: " + err.message;
+        addLog("ส่งไม่สำเร็จ: " + err.message);
       }
     }
 

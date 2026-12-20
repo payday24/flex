@@ -234,15 +234,9 @@
 }
         }
       ]);
+      liff.closeWindow();        
 
-      try {
-        const res = await liff.shareTargetPicker(flexMessage);
-        if (res) {
-          liff.closeWindow();
-        }
-      }        
-    }
-  }
+}
 
     main();
   </script>

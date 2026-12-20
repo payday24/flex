@@ -1,29 +1,20 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PAYDAY24</title>
-  <script charset="UTF-8" src="https://static.line-scdn.net/liff/edge/versions/2.31.1/sdk.js"></script>
 </head>
 <body>
-  <p style="text-align: center; margin-top: 50px; font-family: sans-serif;">
-    กำลังเปิดหน้าต่างเลือกเพื่อนเพื่อแชร์...
-  </p>
-
+  <script src="https://static.line-scdn.net/liff/edge/versions/2.31.1/sdk.js"></script>
   <script>
     async function main() {
-      await liff.init({ liffId: "2013292945-u3uzsl21" });
-
-      if (!liff.isLoggedIn()) {
-        liff.login();
-        return;
-      }
-
-      const flexMessage = {
+      await liff.init({ liffId: "2013292945-u3uzsl21" })
+      await liff.shareTargetPicker({
+      {
         type: "flex",
         altText: "เครดิตฟรี",
-        contents: {
-{
+        contents:  {
   "type": "bubble",
   "size": "mega",
   "hero": {
@@ -233,24 +224,10 @@
     }
   }
 }
-        }
-      };
-
-      if (liff.isApiAvailable('shareTargetPicker')) {
-        try {
-          const result = await liff.shareTargetPicker([flexMessage]);
-          if (result) {
-            liff.closeWindow(); // แชร์เสร็จแล้วปิดหน้าต่างอัตโนมัติ
-          } else {
-            liff.closeWindow(); // กดยกเลิกก็ปิดหน้าต่างเช่นกัน
-          }
-        } catch (error) {
-          alert("เกิดข้อผิดพลาดในการแชร์: " + error);
-        }
-      } else {
-        alert("กรุณาเปิดลิงก์นี้ในแอปพลิเคชัน LINE");
       }
-    }
+    })
+      liff.closeWindow()
+    }  
     main();
   </script>
 </body>

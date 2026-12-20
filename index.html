@@ -5,11 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>แชร์ Flex Message</title>
   <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/versions/2.31.1/sdk.js"></script>
-  <style>
-    body { font-family: sans-serif; padding: 20px; text-align: center; }
-    #log { margin-top: 20px; padding: 15px; background: #f0f0f0; border-radius: 8px; font-size: 14px; text-align: left; }
-    button { background: #06C755; color: #fff; border: none; padding: 12px 24px; font-size: 16px; border-radius: 8px; margin-top: 15px; cursor: pointer; }
-  </style>
 </head>
 <body>
   <script>
@@ -22,8 +17,7 @@
           return;
         }
 
-    async function sendShare() {
-      const flexMessage = [
+        liff.shareTargetPicker([
         {
           "type": "flex",
           "altText": "ข้อความแจ้งเตือน",

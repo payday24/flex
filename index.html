@@ -4,20 +4,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <title>แชร์ Flex Message</title>
 
   <script src="https://static.line-scdn.net/liff/edge/versions/2.31.1/sdk.js"></script>
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
-
     body {
       margin: 0;
       padding: 20px;
       min-height: 100vh;
+      box-sizing: border-box;
       background: linear-gradient(135deg, #170a24, #2a1240);
       color: #F5D77B;
       font-family: Arial, sans-serif;
@@ -38,36 +34,17 @@
 
     h2 {
       font-size: 20px;
-      margin-bottom: 15px;
     }
 
     #status {
       font-size: 14px;
-      color: #ffffff;
-      margin-bottom: 20px;
-      line-height: 1.6;
+      color: white;
+      line-height: 1.7;
       overflow-wrap: anywhere;
     }
 
-    #shareBtn {
-      width: 100%;
-      padding: 15px;
-      border: 1px solid #9552a7;
-      border-radius: 10px;
-      background: #460e5a;
-      color: #F5D77B;
-      font-size: 17px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    #shareBtn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
     #debug {
-      margin-top: 20px;
+      margin-top: 15px;
       font-size: 12px;
       color: #cccccc;
       text-align: left;
@@ -80,401 +57,302 @@
 <body>
 
 <div class="container">
-
   <h2>แชร์ Flex Message</h2>
-
-  <div id="status">กำลังโหลด LIFF...</div>
-
-  <button id="shareBtn" disabled>
-    แชร์ Flex Message
-  </button>
-
+  <div id="status">กำลังเริ่มต้น LIFF...</div>
   <div id="debug"></div>
-
 </div>
 
 <script>
-  const MY_LIFF_ID = "2013292945-u3uzsl21";
+const MY_LIFF_ID = "2013292945-u3uzsl21";
 
-  const statusBox = document.getElementById("status");
-  const debugBox = document.getElementById("debug");
-  const shareBtn = document.getElementById("shareBtn");
+const statusBox = document.getElementById("status");
+const debugBox = document.getElementById("debug");
 
-  let liffReady = false;
+function showStatus(message) {
+  statusBox.textContent = message;
+}
 
-  function showStatus(message) {
-    statusBox.textContent = message;
-  }
+function showDebug(message) {
+  debugBox.textContent += message + "\n";
+}
 
-  function showDebug(message) {
-    debugBox.textContent += message + "\n";
-  }
+function showError(error) {
+  console.error(error);
+  showStatus("เกิดข้อผิดพลาด");
+  showDebug("ERROR: " + (error.message || error));
+}
 
-  function showError(error) {
-    console.error(error);
-
-    showStatus("เกิดข้อผิดพลาด กรุณาตรวจสอบข้อมูลด้านล่าง");
-
-    showDebug(
-      "ERROR: " +
-      (error.message || JSON.stringify(error))
-    );
-
-    shareBtn.disabled = true;
-  }
-
-  // Flex Message เดิม
-  const FLEX_MESSAGE = {
-    "type": "flex",
-    "altText": "ข้อความแจ้งเตือน",
-    "contents": {
-      "type": "bubble",
-      "size": "mega",
-
-      "hero": {
-        "type": "image",
-        "url": "https://img1.pic.in.th/images/bdad3e69-b96e-425b-9a1a-90b6f15b0a63.jpg",
-        "size": "full",
-        "aspectRatio": "1:1",
-        "aspectMode": "cover",
-        "action": {
-          "type": "uri",
-          "label": "action",
-          "uri": "https://payday24hr.com/register"
-        }
-      },
-
-      "body": {
-        "type": "box",
-        "layout": "vertical",
-        "backgroundColor": "#000000",
-        "spacing": "md",
-
-        "contents": [
-
-          {
-            "type": "text",
-            "text": "ทำภารกิจง่าย ๆ รับเครดิตฟรี 50 บาท",
-            "size": "xs",
-            "color": "#F5D77B",
-            "align": "center",
-            "wrap": true,
-            "weight": "bold",
-            "offsetBottom": "5px"
-          },
-
-          {
-            "type": "box",
-            "layout": "horizontal",
-            "spacing": "sm",
-            "margin": "md",
-
-            "contents": [
-
-              {
-                "type": "box",
-                "layout": "vertical",
-                "flex": 1,
-                "backgroundColor": "#170a24",
-                "cornerRadius": "lg",
-                "paddingAll": "8px",
-
-                "contents": [
-                  {
-                    "type": "text",
-                    "text": "◆ ฝาก-ถอนง่าย",
-                    "size": "xxs",
-                    "color": "#F5D77B",
-                    "align": "center"
-                  }
-                ],
-
-                "borderWidth": "light",
-                "borderColor": "#9552a7"
-              },
-
-              {
-                "type": "box",
-                "layout": "vertical",
-                "flex": 1,
-                "backgroundColor": "#170a24",
-                "cornerRadius": "lg",
-                "paddingAll": "8px",
-
-                "contents": [
-                  {
-                    "type": "text",
-                    "text": "◆ เครดิตฟรี",
-                    "size": "xxs",
-                    "color": "#F5D77B",
-                    "align": "center"
-                  }
-                ],
-
-                "borderWidth": "light",
-                "borderColor": "#9552a7"
-              },
-
-              {
-                "type": "box",
-                "layout": "vertical",
-                "flex": 1,
-                "backgroundColor": "#170a24",
-                "cornerRadius": "lg",
-                "paddingAll": "8px",
-
-                "contents": [
-                  {
-                    "type": "text",
-                    "text": "◆ ครบวงจร",
-                    "size": "xxs",
-                    "color": "#F5D77B",
-                    "align": "center"
-                  }
-                ],
-
-                "borderWidth": "light",
-                "borderColor": "#9552a7"
-              }
-
-            ],
-
-            "offsetBottom": "5px"
-          },
-
-          {
-            "type": "box",
-            "layout": "vertical",
-            "backgroundColor": "#460e5a",
-            "cornerRadius": "lg",
-            "borderWidth": "light",
-            "borderColor": "#9552a7",
-            "paddingAll": "14px",
-            "margin": "lg",
-
-            "action": {
-              "type": "uri",
-              "label": "รับเครดิตฟรี",
-              "uri": "https://lin.ee/njqc82K"
-            },
-
-            "contents": [
-              {
-                "type": "text",
-                "text": "🎁 รับเครดิตฟรี",
-                "weight": "bold",
-                "size": "lg",
-                "color": "#F5D77B",
-                "align": "center"
-              }
-            ],
-
-            "offsetBottom": "10px"
-          },
-
-          {
-            "type": "box",
-            "layout": "horizontal",
-            "spacing": "md",
-            "margin": "md",
-
-            "contents": [
-
-              {
-                "type": "box",
-                "layout": "vertical",
-                "flex": 1,
-                "backgroundColor": "#170a24",
-                "cornerRadius": "lg",
-                "borderWidth": "light",
-                "borderColor": "#9552a7",
-                "paddingAll": "12px",
-
-                "action": {
-                  "type": "uri",
-                  "label": "สมัครสมาชิก",
-                  "uri": "https://payday24hr.com/register"
-                },
-
-                "contents": [
-                  {
-                    "type": "text",
-                    "text": "สมัครสมาชิก",
-                    "weight": "bold",
-                    "size": "sm",
-                    "color": "#F5D77B",
-                    "align": "center"
-                  }
-                ]
-              },
-
-              {
-                "type": "box",
-                "layout": "vertical",
-                "flex": 1,
-                "backgroundColor": "#170a24",
-                "cornerRadius": "lg",
-                "borderWidth": "light",
-                "borderColor": "#9552a7",
-                "paddingAll": "12px",
-
-                "action": {
-                  "type": "uri",
-                  "label": "ติดต่อแอดมิน",
-                  "uri": "https://lin.ee/njqc82K"
-                },
-
-                "contents": [
-                  {
-                    "type": "text",
-                    "text": "ติดต่อแอดมิน",
-                    "weight": "bold",
-                    "size": "sm",
-                    "color": "#F5D77B",
-                    "align": "center"
-                  }
-                ]
-              }
-
-            ],
-
-            "offsetBottom": "10px"
-          },
-
-          {
-            "type": "text",
-            "text": "สมัครสมาชิกวันนี้ รับสิทธิพิเศษตลอด 24 ชั่วโมง",
-            "size": "xxs",
-            "color": "#F5D77B",
-            "align": "center",
-            "margin": "xl",
-            "wrap": true,
-            "offsetBottom": "15px"
-          }
-
-        ],
-
-        "background": {
-          "type": "linearGradient",
-          "angle": "0deg",
-          "startColor": "#2a1240",
-          "endColor": "#1d0c2c",
-          "centerColor": "#2a1240"
+// Flex Message เดิม
+const FLEX_MESSAGE = {
+  "type": "flex",
+  "altText": "ข้อความแจ้งเตือน",
+  "contents": {
+    "type": "bubble",
+    "size": "mega",
+    "hero": {
+      "type": "image",
+      "url": "https://img1.pic.in.th/images/bdad3e69-b96e-425b-9a1a-90b6f15b0a63.jpg",
+      "size": "full",
+      "aspectRatio": "1:1",
+      "aspectMode": "cover",
+      "action": {
+        "type": "uri",
+        "label": "action",
+        "uri": "https://payday24hr.com/register"
+      }
+    },
+    "body": {
+      "type": "box",
+      "layout": "vertical",
+      "backgroundColor": "#000000",
+      "spacing": "md",
+      "contents": [
+        {
+          "type": "text",
+          "text": "ทำภารกิจง่าย ๆ รับเครดิตฟรี 50 บาท",
+          "size": "xs",
+          "color": "#F5D77B",
+          "align": "center",
+          "wrap": true,
+          "weight": "bold",
+          "offsetBottom": "5px"
         },
-
-        "paddingAll": "15px",
-        "height": "225px"
-      },
-
-      "styles": {
-        "body": {
-          "separatorColor": "#000000",
-          "backgroundColor": "#000000"
+        {
+          "type": "box",
+          "layout": "horizontal",
+          "spacing": "sm",
+          "margin": "md",
+          "contents": [
+            {
+              "type": "box",
+              "layout": "vertical",
+              "flex": 1,
+              "backgroundColor": "#170a24",
+              "cornerRadius": "lg",
+              "paddingAll": "8px",
+              "contents": [
+                {
+                  "type": "text",
+                  "text": "◆ ฝาก-ถอนง่าย",
+                  "size": "xxs",
+                  "color": "#F5D77B",
+                  "align": "center"
+                }
+              ],
+              "borderWidth": "light",
+              "borderColor": "#9552a7"
+            },
+            {
+              "type": "box",
+              "layout": "vertical",
+              "flex": 1,
+              "backgroundColor": "#170a24",
+              "cornerRadius": "lg",
+              "paddingAll": "8px",
+              "contents": [
+                {
+                  "type": "text",
+                  "text": "◆ เครดิตฟรี",
+                  "size": "xxs",
+                  "color": "#F5D77B",
+                  "align": "center"
+                }
+              ],
+              "borderWidth": "light",
+              "borderColor": "#9552a7"
+            },
+            {
+              "type": "box",
+              "layout": "vertical",
+              "flex": 1,
+              "backgroundColor": "#170a24",
+              "cornerRadius": "lg",
+              "paddingAll": "8px",
+              "contents": [
+                {
+                  "type": "text",
+                  "text": "◆ ครบวงจร",
+                  "size": "xxs",
+                  "color": "#F5D77B",
+                  "align": "center"
+                }
+              ],
+              "borderWidth": "light",
+              "borderColor": "#9552a7"
+            }
+          ],
+          "offsetBottom": "5px"
+        },
+        {
+          "type": "box",
+          "layout": "vertical",
+          "backgroundColor": "#460e5a",
+          "cornerRadius": "lg",
+          "borderWidth": "light",
+          "borderColor": "#9552a7",
+          "paddingAll": "14px",
+          "margin": "lg",
+          "action": {
+            "type": "uri",
+            "label": "รับเครดิตฟรี",
+            "uri": "https://lin.ee/njqc82K"
+          },
+          "contents": [
+            {
+              "type": "text",
+              "text": "🎁 รับเครดิตฟรี",
+              "weight": "bold",
+              "size": "lg",
+              "color": "#F5D77B",
+              "align": "center"
+            }
+          ],
+          "offsetBottom": "10px"
+        },
+        {
+          "type": "box",
+          "layout": "horizontal",
+          "spacing": "md",
+          "margin": "md",
+          "contents": [
+            {
+              "type": "box",
+              "layout": "vertical",
+              "flex": 1,
+              "backgroundColor": "#170a24",
+              "cornerRadius": "lg",
+              "borderWidth": "light",
+              "borderColor": "#9552a7",
+              "paddingAll": "12px",
+              "action": {
+                "type": "uri",
+                "label": "สมัครสมาชิก",
+                "uri": "https://payday24hr.com/register"
+              },
+              "contents": [
+                {
+                  "type": "text",
+                  "text": "สมัครสมาชิก",
+                  "weight": "bold",
+                  "size": "sm",
+                  "color": "#F5D77B",
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "layout": "vertical",
+              "flex": 1,
+              "backgroundColor": "#170a24",
+              "cornerRadius": "lg",
+              "borderWidth": "light",
+              "borderColor": "#9552a7",
+              "paddingAll": "12px",
+              "action": {
+                "type": "uri",
+                "label": "ติดต่อแอดมิน",
+                "uri": "https://lin.ee/njqc82K"
+              },
+              "contents": [
+                {
+                  "type": "text",
+                  "text": "ติดต่อแอดมิน",
+                  "weight": "bold",
+                  "size": "sm",
+                  "color": "#F5D77B",
+                  "align": "center"
+                }
+              ]
+            }
+          ],
+          "offsetBottom": "10px"
+        },
+        {
+          "type": "text",
+          "text": "สมัครสมาชิกวันนี้ รับสิทธิพิเศษตลอด 24 ชั่วโมง",
+          "size": "xxs",
+          "color": "#F5D77B",
+          "align": "center",
+          "margin": "xl",
+          "wrap": true,
+          "offsetBottom": "15px"
         }
+      ],
+      "background": {
+        "type": "linearGradient",
+        "angle": "0deg",
+        "startColor": "#2a1240",
+        "endColor": "#1d0c2c",
+        "centerColor": "#2a1240"
+      },
+      "paddingAll": "15px",
+      "height": "225px"
+    },
+    "styles": {
+      "body": {
+        "separatorColor": "#000000",
+        "backgroundColor": "#000000"
       }
     }
-  };
+  }
+};
 
-  // เริ่มต้น LIFF
-  async function main() {
-    try {
-      showStatus("กำลังเริ่มต้น LIFF...");
-      showDebug("URL: " + window.location.href);
+async function main() {
+  try {
+    showStatus("กำลังเริ่มต้น LIFF...");
 
-      await liff.init({
-        liffId: MY_LIFF_ID
+    await liff.init({
+      liffId: MY_LIFF_ID
+    });
+
+    showDebug("LIFF Init: SUCCESS");
+
+    if (!liff.isLoggedIn()) {
+      showStatus("กำลังเข้าสู่ระบบ LINE...");
+
+      liff.login({
+        redirectUri: window.location.href
       });
 
-      showDebug("LIFF Init: SUCCESS");
-
-      if (!liff.isLoggedIn()) {
-        showStatus("กำลังเข้าสู่ระบบ LINE...");
-
-        liff.login({
-          redirectUri: window.location.href
-        });
-
-        return;
-      }
-
-      showDebug("Login: SUCCESS");
-
-      if (!liff.isApiAvailable("shareTargetPicker")) {
-        showStatus(
-          "ShareTargetPicker ไม่พร้อมใช้งาน\n" +
-          "กรุณาเปิดผ่าน LINE หรือใช้สภาพแวดล้อมที่รองรับ"
-        );
-
-        showDebug("ShareTargetPicker: NOT AVAILABLE");
-
-        return;
-      }
-
-      showDebug("ShareTargetPicker: AVAILABLE");
-
-      showStatus(
-        "พร้อมแชร์ Flex Message แล้ว\n" +
-        "กดปุ่มด้านล่างเพื่อแชร์"
-      );
-
-      shareBtn.disabled = false;
-      liffReady = true;
-
-    } catch (error) {
-      showError(error);
-    }
-  }
-
-  // กดแชร์
-  shareBtn.addEventListener("click", async function () {
-
-    if (!liffReady) {
       return;
     }
 
-    shareBtn.disabled = true;
+    showDebug("Login: SUCCESS");
 
-    showStatus("กำลังเปิดหน้าต่างแชร์ LINE...");
-
-    try {
-
-      const result = await liff.shareTargetPicker([
-        FLEX_MESSAGE
-      ]);
-
-      if (result) {
-        showStatus("ดำเนินการแชร์เรียบร้อยแล้ว");
-        showDebug("Share Result: " + JSON.stringify(result));
-      } else {
-        showStatus("ยกเลิกการแชร์ หรือไม่ได้เลือกผู้รับ");
-        showDebug("Share Result: null");
-      }
-
-      // ไม่ปิด LIFF อัตโนมัติ
-      // เพื่อให้สามารถตรวจสอบสถานะได้
-
-    } catch (error) {
-
-      showStatus("แชร์ไม่สำเร็จ");
-
-      showDebug(
-        "Share Error: " +
-        (error.message || JSON.stringify(error))
-      );
-
-      console.error(error);
-
-    } finally {
-
-      shareBtn.disabled = false;
-
+    if (!liff.isInClient()) {
+      showStatus("กรุณาเปิดลิงก์นี้ผ่าน LINE");
+      showDebug("LIFF is not running inside LINE");
+      return;
     }
 
-  });
+    if (!liff.isApiAvailable("shareTargetPicker")) {
+      showStatus("ShareTargetPicker ไม่พร้อมใช้งาน");
+      showDebug("ShareTargetPicker: NOT AVAILABLE");
+      return;
+    }
 
-  // เรียกใช้งาน
-  main();
+    showDebug("ShareTargetPicker: AVAILABLE");
+    showStatus("กำลังเปิดหน้าต่างแชร์ LINE...");
 
+    const result = await liff.shareTargetPicker([
+      FLEX_MESSAGE
+    ]);
+
+    if (result) {
+      showStatus("แชร์สำเร็จ");
+      showDebug("Share Result: SUCCESS");
+    } else {
+      showStatus("ยกเลิกการแชร์");
+      showDebug("Share Result: CANCELLED");
+    }
+
+  } catch (error) {
+    showError(error);
+  }
+}
+
+main();
 </script>
 
 </body>

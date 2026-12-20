@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>แชร์ Flex Message</title>
+  <title>PAYDAY24</title>
 
   <script src="https://static.line-scdn.net/liff/edge/versions/2.31.1/sdk.js"></script>
 
@@ -55,13 +55,6 @@
 </head>
 
 <body>
-
-<div class="container">
-  <h2>แชร์ Flex Message</h2>
-  <div id="status">กำลังเริ่มต้น LIFF...</div>
-  <div id="debug"></div>
-</div>
-
 <script>
 const MY_LIFF_ID = "2013292945-u3uzsl21";
 
@@ -300,25 +293,17 @@ const FLEX_MESSAGE = {
 
 async function main() {
   try {
-    showStatus("กำลังเริ่มต้น LIFF...");
 
     await liff.init({
       liffId: MY_LIFF_ID
     });
 
-    showDebug("LIFF Init: SUCCESS");
-
     if (!liff.isLoggedIn()) {
-      showStatus("กำลังเข้าสู่ระบบ LINE...");
-
       liff.login({
         redirectUri: window.location.href
       });
-
       return;
     }
-
-    showDebug("Login: SUCCESS");
 
     if (!liff.isInClient()) {
       showStatus("กรุณาเปิดลิงก์นี้ผ่าน LINE");
@@ -327,13 +312,9 @@ async function main() {
     }
 
     if (!liff.isApiAvailable("shareTargetPicker")) {
-      showStatus("ShareTargetPicker ไม่พร้อมใช้งาน");
-      showDebug("ShareTargetPicker: NOT AVAILABLE");
+      alert("ไม่สามารถเปิดหน้าต่างแชร์ได้ กรุณาเปิดผ่าน LIFF Browser");
       return;
     }
-
-    showDebug("ShareTargetPicker: AVAILABLE");
-    showStatus("กำลังเปิดหน้าต่างแชร์ LINE...");
 
     const result = await liff.shareTargetPicker([
       FLEX_MESSAGE

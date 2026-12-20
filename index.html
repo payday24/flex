@@ -5,55 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PAYDAY24</title>
-
   <script src="https://static.line-scdn.net/liff/edge/versions/2.31.1/sdk.js"></script>
-
-  <style>
-    body {
-      margin: 0;
-      padding: 20px;
-      min-height: 100vh;
-      box-sizing: border-box;
-      background: linear-gradient(135deg, #170a24, #2a1240);
-      color: #F5D77B;
-      font-family: Arial, sans-serif;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 400px;
-      padding: 25px;
-      background: #1d0c2c;
-      border: 1px solid #9552a7;
-      border-radius: 15px;
-      text-align: center;
-    }
-
-    h2 {
-      font-size: 20px;
-    }
-
-    #status {
-      font-size: 14px;
-      color: white;
-      line-height: 1.7;
-      overflow-wrap: anywhere;
-    }
-
-    #debug {
-      margin-top: 15px;
-      font-size: 12px;
-      color: #cccccc;
-      text-align: left;
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-    }
-  </style>
 </head>
-
 <body>
 <script>
 const MY_LIFF_ID = "2013292945-u3uzsl21";
@@ -306,13 +259,12 @@ async function main() {
     }
 
     if (!liff.isInClient()) {
-      showStatus("กรุณาเปิดลิงก์นี้ผ่าน LINE");
-      showDebug("LIFF is not running inside LINE");
+      alert("กรุณาเปิดผ่าน LINE");
       return;
     }
 
     if (!liff.isApiAvailable("shareTargetPicker")) {
-      alert("ไม่สามารถเปิดหน้าต่างแชร์ได้ กรุณาเปิดผ่าน LIFF Browser");
+      alert("ไม่สามารถเปิดหน้าต่างแชร์ได้");
       return;
     }
 
@@ -321,11 +273,9 @@ async function main() {
     ]);
 
     if (result) {
-      showStatus("แชร์สำเร็จ");
-      showDebug("Share Result: SUCCESS");
+      liff.closeWindow();
     } else {
-      showStatus("ยกเลิกการแชร์");
-      showDebug("Share Result: CANCELLED");
+      liff.closeWindow();
     }
 
   } catch (error) {
@@ -335,6 +285,5 @@ async function main() {
 
 main();
 </script>
-
 </body>
 </html>
